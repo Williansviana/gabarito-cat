@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medidas do Elo da Corrente</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 Medidas do Elo da Corrente (Step 06LP)</h1>
+      <p>Digite as medidas. Salvar e excluir exigem senha.</p>
+    </header>
+
+    <main>
+      <div class="inputs-section">
+        <div class="input-group">
+          <label for="frente-input">Frente</label>
+          <input type="text" id="frente-input" placeholder="Ex: 25.40 mm">
+        </div>
+        <div class="input-group">
+          <label for="meio-input">Meio</label>
+          <input type="text" id="meio-input" placeholder="Ex: 12.70 mm">
+        </div>
+        <div class="input-group">
+          <label for="tras-input">Trás</label>
+          <input type="text" id="tras-input" placeholder="Ex: 25.40 mm">
+        </div>
+      </div>
+
+      <div class="save-section">
+        <input type="text" id="nome-salvo" placeholder="Nome da configuração" maxlength="40">
+        <button id="salvar-btn">💾 Salvar (com senha)</button>
+      </div>
+
+      <div class="saved-list">
+        <h2>Configurações Salvas</h2>
+        <div id="lista-salvos"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
