@@ -11,7 +11,7 @@
   --text-light: #555555;
   --border: #e0e0e0;
   --shadow: rgba(37, 99, 235, 0.1);
-  --primary: #2563eb;       /* Azul moderno */
+  --primary: #2563eb;
   --primary-hover: #1d4ed8;
   --danger: #dc2626;
 }
@@ -169,33 +169,42 @@ header p {
 .salvo-info {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  overflow: hidden;
 }
 
 .salvo-nome {
   font-weight: 600;
   color: var(--primary);
   margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .salvo-medidas {
   color: var(--text-light);
   font-family: monospace;
   font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .excluir-btn {
   background: none;
   border: none;
   color: #999;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   cursor: pointer;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.2s;
+  margin-left: 12px;
 }
 
 .excluir-btn:hover {
