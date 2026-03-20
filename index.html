@@ -1,47 +1,181 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Medidas do Elo da Corrente</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA DE GABARITO - MANUTENÇÃO</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #2c3e50;
+            --accent-color: #e67e22;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h1 { color: var(--primary-color); margin: 0; text-transform: uppercase; font-size: 1.5rem; }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        label { display: block; margin-bottom: 10px; font-weight: bold; color: var(--secondary-color); }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .gabarito-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            border-top: 5px solid var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            border-bottom: 1px solid #eee;
+            text-transform: uppercase;
+        }
+
+        .slot-container { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        
+        .slot {
+            width: 75px;
+            height: 90px;
+            background: #f8f9fa;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slot b { font-size: 1.8rem; color: #2c3e50; }
+        .slot span { font-size: 0.65rem; color: #7f8c8d; font-weight: bold; text-transform: uppercase; }
+
+        .slot.special { border-color: var(--accent-color); background: #fff8f1; }
+        .slot.belt { border-color: #27ae60; background: #f0fff4; }
+
+        .split-box { display: flex; justify-content: space-around; width: 100%; }
+        .side { background: #f1f3f5; padding: 10px; border-radius: 6px; flex: 0 0 45%; text-align: center; }
+        .side-label { font-size: 0.75rem; font-weight: bold; margin-bottom: 8px; color: var(--secondary-color); }
+    </style>
 </head>
 <body>
-  <div class="container">
+
+<div class="container">
     <header>
-      <h1>🔒 Medidas do Elo da Corrente</h1>
-      <p>Digite livremente. Salvar e excluir exigem senha.</p>
+        <h1>GABARITO DE CORRENTES</h1>
+        <p>CONFIGURAÇÃO DO DISPOSITIVO LEVANTADOR</p>
     </header>
 
-    <main>
-      <div class="inputs-section">
-        <div class="input-group">
-          <label for="frente-input">Frente</label>
-          <input type="text" id="frente-input" placeholder="Ex: 25.40 mm ou 30 elos">
-        </div>
-        <div class="input-group">
-          <label for="meio-input">Meio</label>
-          <input type="text" id="meio-input" placeholder="Ex: 12.70 mm">
-        </div>
-        <div class="input-group">
-          <label for="tras-input">Trás</label>
-          <input type="text" id="tras-input" placeholder="Ex: 25.40 mm">
-        </div>
-      </div>
+    <div class="controls">
+        <label>MODELO DA MÁQUINA:</label>
+        <select id="machineSelector" onchange="updateView()">
+            <option value="" disabled selected>SELECIONE O MODELO...</option>
+            <option value="TN2">TN2</option>
+            <option value="LN6">LN6</option>
+            <option value="J8R">J8R</option>
+            <option value="E5F">E5F - XE</option>
+            <option value="TN7">TN7 GC</option>
+            <option value="TN3">TN3 GC</option>
+            <option value="FL6">FL6 XE- 82</option>
+            <option value="CXS">CXS-80 COM OLHAL</option>
+        </select>
+    </div>
 
-      <div class="save-section">
-        <input type="text" id="nome-salvo" placeholder="Nome da configuração" maxlength="50">
-        <button id="salvar-btn">💾 Salvar</button>
-      </div>
+    <div id="gabaritoResult" class="gabarito-grid">
+        </div>
+</div>
 
-      <div class="saved-list">
-        <h2>Configurações Salvas</h2>
-        <div id="lista-salvos"></div>
-      </div>
-    </main>
-  </div>
+<script>
+    const db = {
+        "TN2": { s: [{n: "FRENTE", v: ["11"]}, {n: "MEIO", v: ["14"]}, {n: "TRASEIRA", v: ["07"]}] },
+        "LN6": { s: [{n: "FRENTE", v: ["17"]}, {n: "MEIO", t: "special", v: ["SOLTO"]}, {n: "TRASEIRA", t: "belt", v: ["CINTA"]}] },
+        "J8R": { s: [{n: "FRENTE", t: "split", L: "09", R: "03"}, {n: "MEIO", v: ["20"]}, {n: "TRASEIRA", v: ["14"]}] },
+        "E5F": { s: [{n: "FRENTE", t: "split", L: "03", R: "05"}, {n: "MEIO", v: ["20"]}, {n: "TRASEIRA", v: ["15"]}] },
+        "TN7": { s: [{n: "FRENTE", t: "special", v: ["SOLTO"]}, {n: "MEIO", v: ["20"]}, {n: "TRASEIRA", v: ["05"]}] },
+        "TN3": { s: [{n: "FRENTE", t: "special", v: ["SOLTO"]}, {n: "MEIO", v: ["16"]}, {n: "TRASEIRA", v: ["09"]}] },
+        "FL6": { s: [{n: "FRENTE", t: "split", L: "SOLTO", R: "10"}, {n: "MEIO", v: ["20"]}, {n: "TRASEIRA", v: ["17"]}] },
+        "CXS": { s: [{n: "FRENTE", t: "split", L: "09", R: "08"}, {n: "MEIO", v: ["18"]}, {n: "TRASEIRA", v: ["15"]}] }
+    };
 
-  <script src="script.js"></script>
+    function updateView() {
+        const model = document.getElementById('machineSelector').value;
+        const display = document.getElementById('gabaritoResult');
+        
+        if (!db[model]) return;
+
+        display.innerHTML = db[model].s.map(sec => `
+            <div class="card">
+                <div class="card-title">${sec.n}</div>
+                ${sec.t === 'split' ? `
+                    <div class="split-box">
+                        <div class="side">
+                            <div class="side-label">ESQ.</div>
+                            <div class="slot"><b>${sec.L}</b><span>ELOS</span></div>
+                        </div>
+                        <div class="side">
+                            <div class="side-label">DIR.</div>
+                            <div class="slot"><b>${sec.R}</b><span>ELOS</span></div>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="slot-container">
+                        <div class="slot ${sec.t || ''}">
+                            <b>${sec.v[0]}</b>
+                            <span>${sec.t === 'special' ? 'AVULSO' : (sec.t === 'belt' ? 'CINTA' : 'ELOS')}</span>
+                        </div>
+                    </div>
+                `}
+            </div>
+        `).join('');
+    }
+</script>
+
 </body>
 </html>
